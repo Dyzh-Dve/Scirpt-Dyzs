@@ -6182,7 +6182,7 @@ do
         local CopyColorButton = New("TextButton", {
             BackgroundColor3 = "MainColor",
             Size = UDim2.fromScale(1, 1),
-            Text = "Copy color",
+            Text = "复制颜色",
             TextSize = 14,
             Parent = ActionHolder,
         })
@@ -6201,7 +6201,7 @@ do
         local PasteColorButton = New("TextButton", {
             BackgroundColor3 = "MainColor",
             Size = UDim2.fromScale(1, 1),
-            Text = "Paste color",
+            Text = "粘贴颜色",
             TextSize = 14,
             Parent = ActionHolder,
         })
@@ -6251,7 +6251,7 @@ do
 
             CopyColorResetId += 1
             local ThisResetId = CopyColorResetId
-            CopyColorButton.Text = "Copied color"
+            CopyColorButton.Text = "复制颜色完成！"
 
             task.delay(1, function()
                 if ColorPicker.Destroyed or ThisResetId ~= CopyColorResetId then
@@ -6267,10 +6267,10 @@ do
             local ThisResetId = PasteColorResetId
 
             if not Library.CopiedColor then
-                PasteColorButton.Text = "Nothing to paste"
+                PasteColorButton.Text = "没有可粘贴的颜色"
             else
                 ColorPicker:SetValueRGB(Library.CopiedColor[1], Library.CopiedColor[2])
-                PasteColorButton.Text = "Pasted color"
+                PasteColorButton.Text = "粘贴颜色"
             end
 
             task.delay(1, function()
@@ -9088,13 +9088,10 @@ do
             function(Active: boolean)
                 DisplayButton.TextTransparency = (Active and SearchBox) and 1 or 0
 
-                TweenService:Create(
-                    ArrowImage,
+                TweenIcon(ArrowImage, { ImageTransparency = Active and 0 or 0.5 })
+                TweenService:Create(ArrowImage,
                     TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
-                    {
-                        ImageTransparency = Active and 0 or 0.5,
-                        Rotation = Active and 180 or 0,
-                    }
+                    { Rotation = Active and 180 or 0 }
                 ):Play()
 
                 if SearchBox then
